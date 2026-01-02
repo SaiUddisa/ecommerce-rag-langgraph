@@ -1,4 +1,4 @@
-import { keywordSearch } from "./services/elastic.js";
+import { keywordSearch } from "../dist/services/elastic.js";
 
 async function runTest() {
   console.log("Running BM25 Test...\n");
