@@ -1,4 +1,4 @@
-import { vectorSearch } from "../dist/services/vector.js";
+import { vectorSearch } from "./services/vector.js";
 
 async function runTest() {
   console.log("Running Vector Search Test...\n");
