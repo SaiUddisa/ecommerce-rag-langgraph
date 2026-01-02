@@ -45,6 +45,7 @@ graph TD
     subgraph Retries
     Rewrite
     end
+```
 Key Principle: LLMs generate language — they do not control system logic.
 
 Project Structure
