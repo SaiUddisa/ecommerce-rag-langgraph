@@ -1,32 +1,32 @@
 import { StateGraph } from "@langchain/langgraph";
-import { GraphState } from "./state";
+import { GraphAnnotation, type GraphState } from "./state.js";
 
-import { detectIntent } from "./nodes/intent";
-import { retrieve } from "./nodes/retrieve";
-import { mergeAndScore } from "./nodes/mergeScore";
-import { rerankNode } from "./nodes/rerank";
-import { checkConfidence } from "./nodes/confidence";
-import { rewrite } from "./nodes/rewrite";
-import { answer } from "./nodes/answer";
+import { detectIntent } from "./nodes/intent.js";
+import { retrieve } from "./nodes/retreive.js";
+import { mergeAndScore } from "./nodes/mergeScore.js";
+import { rerankNode } from "./nodes/rerank.js";
+import { checkConfidence } from "./nodes/confidence.js";
+import { rewrite } from "./nodes/rewrite.js";
+import { answer } from "./nodes/answer.js";
 
-export const graph = new StateGraph<GraphState>()
-  .addNode("intent", detectIntent)
+export const graph = new StateGraph(GraphAnnotation)
+  .addNode("detect_intent", detectIntent)
   .addNode("retrieve", retrieve)
   .addNode("merge", mergeAndScore)
   .addNode("rerank", rerankNode)
-  .addNode("confidence", checkConfidence)
+  .addNode("check_confidence", checkConfidence)
   .addNode("rewrite", rewrite)
   .addNode("answer", answer)
 
-  .setEntryPoint("intent")
+  .setEntryPoint("detect_intent")
 
-  .addEdge("intent", "retrieve")
+  .addEdge("detect_intent", "retrieve")
   .addEdge("retrieve", "merge")
   .addEdge("merge", "rerank")
-  .addEdge("rerank", "confidence")
+  .addEdge("rerank", "check_confidence")
 
-  .addConditionalEdges("confidence", (state) =>
-    state.confidence! >= 0.7 ? "answer" : "rewrite"
+  .addConditionalEdges("check_confidence", (state:GraphState) =>
+    (state.confidence! >= 0.7 || (state.retries ?? 0) >= 2) ? "answer" : "rewrite"
   )
 
   .addEdge("rewrite", "retrieve")

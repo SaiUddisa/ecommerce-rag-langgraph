@@ -1,19 +1,22 @@
-import { Product } from "../types/product";
+import { Annotation } from "@langchain/langgraph";
+import type { Product } from "../types/product.js";
 
-export type GraphState = {
-  query: string;
-  intent?: "search" | "compare" | "filter";
+export const GraphAnnotation = Annotation.Root({
+  query: Annotation<string>,
+  intent: Annotation<"search" | "compare" | "filter">,
 
-  keywordResults?: Product[];
-  vectorResults?: Product[];
-  mergedResults?: Product[];
+  keywordResults: Annotation<Product[]>,
+  vectorResults: Annotation<Product[]>,
+  mergedResults: Annotation<Product[]>,
 
-  rerankedResults?: Product[];
+  rerankedResults: Annotation<Product[]>,
 
-  confidence?: number;
+  confidence: Annotation<number>,
 
-  finalResults?: Product[];
-  response?: string;
+  finalResults: Annotation<Product[]>,
+  response: Annotation<string>,
 
-  retries?: number;
-};
+  retries: Annotation<number>,
+});
+
+export type GraphState = typeof GraphAnnotation.State;

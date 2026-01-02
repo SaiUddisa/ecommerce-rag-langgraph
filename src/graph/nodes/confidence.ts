@@ -1,4 +1,4 @@
-import { GraphState } from "../state";
+import type { GraphState } from "../state.js";
 
 export function checkConfidence(state: GraphState) {
   const score = state.rerankedResults?.[0]?.score ?? 0;

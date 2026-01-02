@@ -1,4 +1,4 @@
-import { Product } from "../types/product";
+import type { Product } from "../types/product.js";
 
 export async function vectorSearch(
   query: string,

@@ -1,5 +1,5 @@
-import { GraphState } from "../state";
-import { classifyIntent } from "../../services/llm";
+import type { GraphState } from "../state.js";
+import { classifyIntent } from "../../services/llm.js";
 
 export async function detectIntent(state: GraphState) {
   const intent = await classifyIntent(state.query);

@@ -1,5 +1,5 @@
-import { GraphState } from "../state";
-import { rerank } from "../../services/reranker";
+import type { GraphState } from "../state.js";
+import { rerank } from "../../services/reranker.js";
 
 export async function rerankNode(state: GraphState) {
   const top = state.mergedResults?.slice(0, 30) ?? [];

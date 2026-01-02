@@ -1,4 +1,4 @@
-import { graph } from "./graph/graph";
+import { graph } from "./graph/graph.js";
 
 async function run() {
   const result = await graph.invoke({

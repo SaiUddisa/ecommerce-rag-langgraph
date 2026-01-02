@@ -1,17 +1,20 @@
-import { GraphState } from "../state";
-import { Product } from "../../types/product";
+import type { GraphState } from "../state.js";
+import type { Product } from "../../types/product.js";
 
 export function mergeAndScore(state: GraphState) {
   const map = new Map<string, Product>();
 
-  state.keywordResults?.forEach((p) => {
+  state.keywordResults?.forEach((p: Product) => {
     map.set(p.id, { ...p, inBoth: false });
   });
 
-  state.vectorResults?.forEach((p) => {
+  state.vectorResults?.forEach((p: Product) => {
     if (map.has(p.id)) {
       map.get(p.id)!.inBoth = true;
-      map.get(p.id)!.vectorScore = p.vectorScore;
+      map.get(p.id)!.score = (map.get(p.id)?.score ?? 0) + (p.score ?? 0);
+      if (p.vectorScore !== undefined) {
+        map.get(p.id)!.vectorScore = p.vectorScore;
+      }
     } else {
       map.set(p.id, p);
     }
